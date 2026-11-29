@@ -1,0 +1,44 @@
+{
+  "name": "roma-vault",
+  "version": "1.0.0",
+  "description": "ROMA Liquidity Vault: share-based Token-2022 vault on Solana (Anchor 0.30.1) - capstone project",
+  "license": "MIT",
+  "author": "RomaIsaev007",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RomaIsaev007/solana"
+  },
+  "scripts": {
+    "build": "anchor build",
+    "test": "anchor test --provider.cluster localnet",
+    "test:rust": "cargo test -p roma-vault",
+    "lint": "tsc --noEmit -p ./tsconfig.json",
+    "lint:rust": "cargo fmt --all -- --check && cargo clippy -p roma-vault -- -D warnings",
+    "format": "prettier --write \"tests/**/*.ts\" \"scripts/**/*.ts\"",
+    "deploy:devnet": "anchor deploy --provider.cluster devnet",
+    "setup:devnet": "ts-node --transpile-only scripts/setup-devnet.ts",
+    "client": "ts-node --transpile-only scripts/client.ts",
+    "format:check": "prettier --check \"tests/**/*.ts\" \"scripts/**/*.ts\""
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.30.1",
+    "@solana/spl-token": "^0.4.8",
+    "@solana/web3.js": "^1.95.3"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.1.5",
+    "@types/chai": "^4.3.16",
+    "@types/mocha": "^10.0.7",
+    "@types/node": "^20.14.0",
+    "chai": "^4.4.1",
+    "mocha": "^10.7.0",
+    "prettier": "^3.3.3",
+    "ts-mocha": "^10.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

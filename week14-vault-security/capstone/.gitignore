@@ -1,0 +1,21 @@
+# Anchor / Rust
+target/
+.anchor/
+test-ledger/
+**/*.rs.bk
+
+# Node
+node_modules/
+
+# Local env written by scripts/setup-devnet.ts (no secrets, but machine-specific)
+.env
+.env.*
+
+# Never commit keypairs
+*-keypair.json
+id.json
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

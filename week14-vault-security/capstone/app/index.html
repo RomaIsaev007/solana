@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ROMA Liquidity Vault</title>
+  <meta name="description" content="ROMA Liquidity Vault — Token-2022 share vault on Solana (Anchor)." />
+  <meta name="theme-color" content="#06121a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2300c2de'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23ffc81e' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#00c2de" />
+            <stop offset="1" stop-color="#0a7ea8" />
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#lg)" />
+        <!-- shanyrak: the crown of a yurt -->
+        <circle cx="24" cy="24" r="11" fill="none" stroke="#ffc81e" stroke-width="3" />
+        <path d="M15 24h18M24 15v18M17.5 17.5l13 13M30.5 17.5l-13 13" stroke="#ffc81e" stroke-width="2" stroke-linecap="round" opacity=".85" />
+      </svg>
+      <div>
+        <h1>ROMA Liquidity Vault</h1>
+        <p class="subtitle" data-i18n="app.subtitle"></p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <span class="badge" id="clusterBadge"><span class="dot"></span><span id="clusterText">demo</span></span>
+      <div class="seg" id="modeToggle" role="group" aria-label="Mode">
+        <button type="button" data-mode="demo" data-i18n="mode.demo"></button>
+        <button type="button" data-mode="devnet" data-i18n="mode.devnet"></button>
+      </div>
+      <div class="seg seg-sm" id="langSwitch" role="group" aria-label="Language"></div>
+      <button type="button" class="btn btn-primary" id="connectBtn">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20 7h-1V6a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h15a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2ZM5 5h11a1 1 0 0 1 1 1v1H5a1 1 0 0 1 0-2Zm15 14H5a1 1 0 0 1-1-1V8.83A3 3 0 0 0 5 9h15v3h-3a2 2 0 0 0 0 4h3v3Z"/></svg>
+        <span id="connectText"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="banner" id="demoBanner" hidden>
+    <span class="banner-tag">DEMO</span>
+    <span data-i18n="demo.banner"></span>
+  </div>
+
+  <main class="layout">
+    <!-- Vault -->
+    <section class="card card-vault" id="vaultCard" aria-labelledby="vaultTitle">
+      <div class="card-head">
+        <h2 id="vaultTitle" data-i18n="vault.title"></h2>
+        <span class="pill" id="statusPill"></span>
+        <button type="button" class="icon-btn" id="refreshBtn" hidden aria-label="Refresh">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35Z"/></svg>
+        </button>
+      </div>
+      <div id="vaultBody"></div>
+    </section>
+
+    <!-- Position -->
+    <section class="card card-position" id="positionCard" aria-labelledby="posTitle">
+      <div class="card-head">
+        <h2 id="posTitle" data-i18n="pos.title"></h2>
+      </div>
+      <div id="positionBody"></div>
+    </section>
+
+    <!-- Deposit / Withdraw -->
+    <section class="card card-action" id="actionCard">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab" data-tab="deposit" data-i18n="tab.deposit"></button>
+        <button type="button" role="tab" class="tab" data-tab="withdraw" data-i18n="tab.withdraw"></button>
+        <span class="tab-ink" aria-hidden="true"></span>
+      </div>
+
+      <form id="depositForm" class="action-form" data-pane="deposit" autocomplete="off" novalidate>
+        <label class="field">
+          <span class="field-top"><span data-i18n="form.amount"></span><span class="avail" id="depositAvail"></span></span>
+          <span class="input-wrap">
+            <input id="depositInput" inputmode="decimal" placeholder="0.0" aria-describedby="depositPreview" />
+            <button type="button" class="chip" id="depositMax" data-i18n="form.max"></button>
+            <span class="suffix">ROMA</span>
+          </span>
+        </label>
+        <div class="preview" id="depositPreview" aria-live="polite"></div>
+        <button type="submit" class="btn btn-primary btn-block" id="depositBtn" data-i18n="btn.deposit"></button>
+      </form>
+
+      <form id="withdrawForm" class="action-form" data-pane="withdraw" autocomplete="off" novalidate hidden>
+        <label class="field">
+          <span class="field-top"><span data-i18n="form.shares"></span><span class="avail" id="withdrawAvail"></span></span>
+          <span class="input-wrap">
+            <input id="withdrawInput" inputmode="decimal" placeholder="0.0" aria-describedby="withdrawPreview" />
+            <button type="button" class="chip" id="withdrawMax" data-i18n="form.max"></button>
+            <span class="suffix">SHR</span>
+          </span>
+        </label>
+        <div class="preview" id="withdrawPreview" aria-live="polite"></div>
+        <button type="submit" class="btn btn-primary btn-block" id="withdrawBtn" data-i18n="btn.withdraw"></button>
+      </form>
+    </section>
+
+    <!-- Admin -->
+    <section class="card card-admin" id="adminCard" hidden aria-labelledby="adminTitle">
+      <div class="card-head">
+        <h2 id="adminTitle" data-i18n="admin.title"></h2>
+        <span class="pill pill-gold">authority</span>
+      </div>
+      <p class="muted small" id="adminDesc"></p>
+      <div class="admin-row">
+        <button type="button" class="btn btn-outline" id="pauseBtn"></button>
+      </div>
+      <div class="admin-sync">
+        <button type="button" class="btn btn-ghost" id="syncBtn"></button>
+        <p class="muted small" id="syncDesc"></p>
+      </div>
+      <form id="capForm" class="admin-cap" autocomplete="off" novalidate>
+        <label class="field">
+          <span class="field-top"><span data-i18n="admin.cap"></span></span>
+          <span class="input-wrap">
+            <input id="capInput" inputmode="decimal" placeholder="0" />
+            <span class="suffix">ROMA</span>
+          </span>
+        </label>
+        <button type="submit" class="btn btn-ghost" id="capBtn" data-i18n="admin.setCap"></button>
+      </form>
+    </section>
+
+    <!-- Activity -->
+    <section class="card card-activity" id="activityCard" aria-labelledby="actTitle">
+      <div class="card-head">
+        <h2 id="actTitle" data-i18n="act.title"></h2>
+        <span class="count" id="actCount"></span>
+      </div>
+      <ol class="feed" id="feed"></ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Program <code id="programId"></code></span>
+    <span class="sep">·</span>
+    <span>Token-2022 · romaisaev (ROMA)</span>
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="assertive"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

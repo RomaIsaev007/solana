@@ -1,0 +1,6 @@
+{
+  "//": "Lets `node --test app/test/` work on Node 22+, where a bare directory is loaded as a module.",
+  "private": true,
+  "type": "module",
+  "main": "math.test.mjs"
+}
